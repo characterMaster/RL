@@ -1,0 +1,6 @@
+-r requirements-data.txt
+# Install the CUDA-compatible torch build supplied by Colab; this does not train.
+torch>=2.5,<3
+transformers>=4.48,<5
+accelerate>=1.3,<2
+safetensors>=0.4,<1
