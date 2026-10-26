@@ -1,0 +1,49 @@
+Enumerated 10/102 selected problems
+test_all_retained_gives_exact_zero_gamma_and_interval (test_analysis.AnalysisTests.test_all_retained_gives_exact_zero_gamma_and_interval) ... ok
+test_conditional_changes_use_same_eligible_problems (test_analysis.AnalysisTests.test_conditional_changes_use_same_eligible_problems) ... ok
+test_empty_selected_set_is_missing_not_zero (test_analysis.AnalysisTests.test_empty_selected_set_is_missing_not_zero) ... ok
+test_hand_computed_selection_and_reuse_effect (test_analysis.AnalysisTests.test_hand_computed_selection_and_reuse_effect) ... ok
+test_missing_and_duplicate_samples_are_rejected (test_analysis.AnalysisTests.test_missing_and_duplicate_samples_are_rejected) ... ok
+test_all_failures_remain_in_denominator (test_analysis.MetricTests.test_all_failures_remain_in_denominator) ... ok
+test_bootstrap_random_denominator_and_empty_draws (test_analysis.MetricTests.test_bootstrap_random_denominator_and_empty_draws) ... ok
+test_hand_computable_coverage_success_and_conditional_metrics (test_analysis.MetricTests.test_hand_computable_coverage_success_and_conditional_metrics) ... ok
+test_edges (test_coverage.CoverageTests.test_edges) ... ok
+test_exact_expectation_by_enumerating_ordered_draws (test_coverage.CoverageTests.test_exact_expectation_by_enumerating_ordered_draws) ... ok
+test_population_identity (test_coverage.CoverageTests.test_population_identity) ... ok
+test_random_denominator (test_coverage.CoverageTests.test_random_denominator) ... ok
+test_deterministic_semantically_disjoint_splits (test_dataset_protocol.DatasetTests.test_deterministic_semantically_disjoint_splits) ... ok
+test_duplicate_or_unsafe_problem_ids_rejected (test_dataset_protocol.DatasetTests.test_duplicate_or_unsafe_problem_ids_rejected) ... ok
+test_insufficient_solvable_population_is_an_error (test_dataset_protocol.DatasetTests.test_insufficient_solvable_population_is_an_error) ... ok
+test_overlap_exclusion_uses_multiset_not_number_order (test_dataset_protocol.DatasetTests.test_overlap_exclusion_uses_multiset_not_number_order) ... ok
+test_main_protocol_allows_selection_n_less_than_coverage_k (test_dataset_protocol.ProtocolTests.test_main_protocol_allows_selection_n_less_than_coverage_k) ... ok
+test_threshold_exceeding_selection_bank_rejected (test_dataset_protocol.ProtocolTests.test_threshold_exceeding_selection_bank_rejected) ... ok
+test_unequal_reuse_banks_rejected (test_dataset_protocol.ProtocolTests.test_unequal_reuse_banks_rejected) ... ok
+test_commutativity_and_associativity (test_expressions.ExpressionTests.test_commutativity_and_associativity) ... ok
+test_equal_value_is_not_equal_structure (test_expressions.ExpressionTests.test_equal_value_is_not_equal_structure) ... ok
+test_equation_and_unicode_operators (test_expressions.ExpressionTests.test_equation_and_unicode_operators) ... ok
+test_exact_fraction_and_repeated_numbers (test_expressions.ExpressionTests.test_exact_fraction_and_repeated_numbers) ... ok
+test_line_wrapping_does_not_change_math_or_concatenate_numbers (test_expressions.ExpressionTests.test_line_wrapping_does_not_change_math_or_concatenate_numbers) ... ok
+test_missing_or_ambiguous_answer_tags (test_expressions.ExpressionTests.test_missing_or_ambiguous_answer_tags) ... ok
+test_rejects_code_and_unsupported_math (test_expressions.ExpressionTests.test_rejects_code_and_unsupported_math) ... ok
+test_truncation_is_a_failure_even_with_answer (test_expressions.ExpressionTests.test_truncation_is_a_failure_even_with_answer) ... ok
+test_wrong_multiplicity (test_expressions.ExpressionTests.test_wrong_multiplicity) ... ok
+test_zero_division_and_negative_intermediate (test_expressions.ExpressionTests.test_zero_division_and_negative_intermediate) ... ok
+test_eos_is_distinguished_from_length_limit_with_padded_batch (test_generation_adapter.GenerationAdapterTests.test_eos_is_distinguished_from_length_limit_with_padded_batch) ... ok
+test_changed_configuration_cannot_mix_with_existing_responses (test_pipeline.PipelineTests.test_changed_configuration_cannot_mix_with_existing_responses) ... ok
+test_checkpoint_by_checkpoint_resume (test_pipeline.PipelineTests.test_checkpoint_by_checkpoint_resume) ... ok
+test_corrupt_committed_batch_is_rejected (test_pipeline.PipelineTests.test_corrupt_committed_batch_is_rejected) ... ok
+test_end_to_end_mock_response_accounting (test_pipeline.PipelineTests.test_end_to_end_mock_response_accounting) ... ok
+test_partial_run_status_reports_pending_data (test_pipeline.PipelineTests.test_partial_run_status_reports_pending_data) ... ok
+test_problem_limit_only_applies_to_development (test_pipeline.PipelineTests.test_problem_limit_only_applies_to_development) ... ok
+test_resume_matches_uninterrupted_sampling (test_pipeline.PipelineTests.test_resume_matches_uninterrupted_sampling) ... ok
+test_separate_pools_and_checkpoints_get_separate_rng_seeds (test_pipeline.PipelineTests.test_separate_pools_and_checkpoints_get_separate_rng_seeds) ... ok
+test_unexpected_batch_and_tampered_scores_rejected (test_pipeline.PipelineTests.test_unexpected_batch_and_tampered_scores_rejected) ... ok
+test_every_representative_verifies (test_solver.SolverTests.test_every_representative_verifies) ... ok
+test_exhaustive_agreement_on_distinct_and_repeated_inputs (test_solver.SolverTests.test_exhaustive_agreement_on_distinct_and_repeated_inputs) ... ok
+test_permuted_inputs_have_identical_structure_sets (test_solver.SolverTests.test_permuted_inputs_have_identical_structure_sets) ... ok
+test_unsolvable_and_invalid_inputs (test_solver.SolverTests.test_unsolvable_and_invalid_inputs) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 1.252s
+
+OK

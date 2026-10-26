@@ -1,0 +1,31 @@
+{
+  "repo_id": "philschmid/qwen-2.5-3b-r1-countdown",
+  "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982",
+  "files_present": {
+    "checkpoint-25": {
+      "config.json": true,
+      "tokenizer_config.json": true,
+      "tokenizer.json": true,
+      "model.safetensors.index.json": true,
+      "model-00001-of-00002.safetensors": true,
+      "model-00002-of-00002.safetensors": true
+    },
+    "checkpoint-200": {
+      "config.json": true,
+      "tokenizer_config.json": true,
+      "tokenizer.json": true,
+      "model.safetensors.index.json": true,
+      "model-00001-of-00002.safetensors": true,
+      "model-00002-of-00002.safetensors": true
+    },
+    "checkpoint-400": {
+      "config.json": true,
+      "tokenizer_config.json": true,
+      "tokenizer.json": true,
+      "model.safetensors.index.json": true,
+      "model-00001-of-00002.safetensors": true,
+      "model-00002-of-00002.safetensors": true
+    }
+  },
+  "weights_downloaded": false
+}
