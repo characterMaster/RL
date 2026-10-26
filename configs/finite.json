@@ -1,0 +1,68 @@
+{
+  "seed": 42,
+  "selection_n": 8,
+  "minimum_correct": 3,
+  "evaluation_n": 32,
+  "coverage_k": 4,
+  "repetitions": 20000,
+  "checkpoints": [
+    "early",
+    "late"
+  ],
+  "prompt_names": [
+    "frequent_success",
+    "improving_success",
+    "declining_success",
+    "rare_success"
+  ],
+  "valid_probabilities": [
+    [
+      [
+        0.3,
+        0.25,
+        0.15
+      ],
+      [
+        0.62,
+        0.08,
+        0.02
+      ]
+    ],
+    [
+      [
+        0.03,
+        0.02,
+        0.01
+      ],
+      [
+        0.23,
+        0.21,
+        0.16
+      ]
+    ],
+    [
+      [
+        0.25,
+        0.2,
+        0.15
+      ],
+      [
+        0.08,
+        0.04,
+        0.03
+      ]
+    ],
+    [
+      [
+        0.02,
+        0.01,
+        0.01
+      ],
+      [
+        0.04,
+        0.03,
+        0.02
+      ]
+    ]
+  ]
+}

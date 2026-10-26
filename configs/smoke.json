@@ -1,0 +1,31 @@
+{
+  "backend": "mock",
+  "seed": 42,
+  "data": {
+    "repo_id": "offline-fixture",
+    "revision": "offline",
+    "training_pool_size": 0,
+    "training_shuffle_seed": 42,
+    "split_seed": 42,
+    "dev_size": 2,
+    "eval_size": 6
+  },
+  "checkpoints": [
+    {"name": "early", "repo_id": "offline", "subfolder": "early", "revision": "offline"},
+    {"name": "middle", "repo_id": "offline", "subfolder": "middle", "revision": "offline"},
+    {"name": "late", "repo_id": "offline", "subfolder": "late", "revision": "offline"}
+  ],
+  "selection_pool_size": 8,
+  "evaluation_pool_size": 16,
+  "reuse_pool_size": 8,
+  "selection_ns": [4, 8],
+  "minimum_corrects": [1, 2, 4],
+  "primary_rule": [8, 2],
+  "primary_k": 4,
+  "coverage_ks": [2, 4, 8],
+  "conditional_correct_ks": [2, 4],
+  "batch_size": 4,
+  "bootstrap_repetitions": 200,
+  "random_subset_repetitions": 100,
+  "decoding": {"temperature": 0.7, "top_p": 0.9, "max_new_tokens": 1024, "dtype": "float16"}
+}
