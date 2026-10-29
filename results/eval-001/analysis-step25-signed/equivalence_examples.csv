@@ -1,0 +1,10 @@
+expression_1,expression_2,what_changes,countdown-ac-v1,countdown-signed-v1
+(1+2)*3*4,4*(3*(2+1)),+/* commutativity and associativity,same,same
+8+5+3+2,(2+3)+(5+8),+ associativity,same,same
+(8-4)*(5+1),(5+1)*(8-4),* commutativity at the top level,same,same
+8-4,4-8,operand order of -,different,different
+8+5-3,8-3+5,reordering a mixed +/- chain,different,same
+8*6/4,8/4*6,reordering a mixed *// chain,different,same
+8-(5-3),8-5+3,removing parentheses after -,different,same
+8/(4/2),8/4*2,removing parentheses after /,different,same
+(8-4)*2,8*2-4*2,distributivity,different,different

@@ -30,6 +30,10 @@ def main():
     analyze.add_argument("--scored", required=True)
     analyze.add_argument("--out", required=True)
     analyze.add_argument("--no-plots", action="store_true")
+    analyze.add_argument("--checkpoint", action="append",
+                         help="Repeat, early to late, to analyze a subset of the sampled checkpoints")
+    analyze.add_argument("--equivalence", choices=("ac", "signed"), default="ac",
+                         help="Solution-equivalence rule; 'signed' is the coarser sensitivity rule")
     demo = commands.add_parser("demo", help="Run a clearly labeled offline synthetic end-to-end example")
     demo.add_argument("--out", required=True)
     demo.add_argument("--no-plots", action="store_true")
@@ -54,7 +58,7 @@ def main():
         score_run(args.run, args.out)
     elif args.command == "analyze":
         from src.analysis import analyze
-        analyze(args.scored, args.out, not args.no_plots)
+        analyze(args.scored, args.out, not args.no_plots, args.checkpoint, args.equivalence)
     else:
         from src.dataset import prepare
         from src.sampling import sample

@@ -1,0 +1,92 @@
+{
+  "run_id": "4216907d84aec3d049d0709da2d2b3e7c169fe8b9d8651bdb1210c08fd8f1ad2",
+  "data_origin": "language_model",
+  "config": {
+    "backend": "transformers",
+    "seed": 20261020,
+    "data": {
+      "repo_id": "Jiayi-Pan/Countdown-Tasks-3to4",
+      "revision": "main",
+      "training_pool_size": 50000,
+      "training_shuffle_seed": 42,
+      "split_seed": 20261020,
+      "dev_size": 30,
+      "eval_size": 120
+    },
+    "checkpoints": [
+      {
+        "name": "step25",
+        "repo_id": "philschmid/qwen-2.5-3b-r1-countdown",
+        "subfolder": "checkpoint-25",
+        "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"
+      },
+      {
+        "name": "step200",
+        "repo_id": "philschmid/qwen-2.5-3b-r1-countdown",
+        "subfolder": "checkpoint-200",
+        "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"
+      },
+      {
+        "name": "step400",
+        "repo_id": "philschmid/qwen-2.5-3b-r1-countdown",
+        "subfolder": "checkpoint-400",
+        "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"
+      }
+    ],
+    "selection_pool_size": 64,
+    "evaluation_pool_size": 128,
+    "reuse_pool_size": 64,
+    "selection_ns": [
+      16,
+      32,
+      64
+    ],
+    "minimum_corrects": [
+      1,
+      4,
+      8,
+      16
+    ],
+    "primary_rule": [
+      64,
+      16
+    ],
+    "primary_k": 32,
+    "coverage_ks": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "conditional_correct_ks": [
+      8,
+      16
+    ],
+    "batch_size": 64,
+    "bootstrap_repetitions": 2000,
+    "random_subset_repetitions": 1000,
+    "decoding": {
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "max_new_tokens": 1024,
+      "dtype": "bfloat16"
+    }
+  },
+  "equivalence_rule": "countdown-signed-v1",
+  "environment": {
+    "python": "3.10.19",
+    "platform": "Linux-5.15.0-179-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "numpy": "2.2.6",
+      "matplotlib": "3.10.8",
+      "datasets": "4.8.4",
+      "huggingface-hub": "0.36.1",
+      "torch": "2.6.0+cu124",
+      "transformers": "4.57.6",
+      "accelerate": "1.13.0"
+    }
+  },
+  "uncertainty": "Paired problem bootstrap, conditional on observed A/B banks; percentile 95% intervals.",
+  "random_subsets": "Same-size reference distribution on this fixed dataset; not a confidence interval.",
+  "empty_sets": "Missing estimates, never zero. Bootstrap nonempty counts are reported."
+}

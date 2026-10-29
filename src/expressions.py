@@ -32,6 +32,67 @@ def structure_id(tree):
     return json.dumps(tree, separators=(",", ":"), ensure_ascii=True)
 
 
+SIGNED_RULE_VERSION = "countdown-signed-v1"
+
+
+def signed_tree(tree):
+    """Coarser sensitivity rule built on top of an AC tree.
+
+    Adjacent +/- nodes become one signed sum and adjacent *// nodes become one
+    numerator/denominator product, so 8+5-3 ~ 8-3+5 and 8*6/4 ~ 8/4*6. Values
+    are still never simplified, so different groupings across the two
+    families, such as (8-4)*2 versus 8*2-4*2, stay distinct.
+    """
+    op = tree[0]
+    if op == "num":
+        return ("num", tree[1])
+    family = {"add": ("add", "sub", "sum"), "sub": ("add", "sub", "sum"),
+              "mul": ("mul", "div", "prod"), "div": ("mul", "div", "prod")}[op]
+    plus, minus = [], []
+
+    def collect(node, positive):
+        if node[0] == family[0]:
+            for child in node[1:]:
+                collect(child, positive)
+        elif node[0] == family[1]:
+            collect(node[1], positive)
+            collect(node[2], not positive)
+        else:
+            (plus if positive else minus).append(signed_tree(node))
+
+    collect(tree, True)
+    return (family[2], sorted(plus, key=structure_id), sorted(minus, key=structure_id))
+
+
+def signed_structure_id(ac_structure_id):
+    """Map a stored AC structure ID to its coarser signed-rule ID."""
+    return structure_id(signed_tree(json.loads(ac_structure_id)))
+
+
+# Pairs shown in reports to make the equivalence rules concrete.
+EQUIVALENCE_EXAMPLES = [
+    ("(1+2)*3*4", "4*(3*(2+1))", "+/* commutativity and associativity"),
+    ("8+5+3+2", "(2+3)+(5+8)", "+ associativity"),
+    ("(8-4)*(5+1)", "(5+1)*(8-4)", "* commutativity at the top level"),
+    ("8-4", "4-8", "operand order of -"),
+    ("8+5-3", "8-3+5", "reordering a mixed +/- chain"),
+    ("8*6/4", "8/4*6", "reordering a mixed *// chain"),
+    ("8-(5-3)", "8-5+3", "removing parentheses after -"),
+    ("8/(4/2)", "8/4*2", "removing parentheses after /"),
+    ("(8-4)*2", "8*2-4*2", "distributivity"),
+]
+
+
+def equivalence_examples():
+    rows = []
+    for left, right, note in EQUIVALENCE_EXAMPLES:
+        a, b = structure_id(parse_expression(left)[2]), structure_id(parse_expression(right)[2])
+        rows.append({"expression_1": left, "expression_2": right, "what_changes": note,
+                     RULE_VERSION: "same" if a == b else "different",
+                     SIGNED_RULE_VERSION: "same" if signed_structure_id(a) == signed_structure_id(b) else "different"})
+    return rows
+
+
 def parse_expression(expression):
     """Return (Fraction value, leaf multiset, canonical tree), without eval().
 

@@ -1,6 +1,7 @@
 import unittest
 from fractions import Fraction
-from src.expressions import InvalidExpression, parse_expression, structure_id, verify_response
+from src.expressions import (RULE_VERSION, SIGNED_RULE_VERSION, InvalidExpression, equivalence_examples,
+                             parse_expression, signed_structure_id, structure_id, verify_response)
 
 
 class ExpressionTests(unittest.TestCase):
@@ -16,6 +17,22 @@ class ExpressionTests(unittest.TestCase):
         self.assertNotEqual(self.sid("(1+3)*(2+4)"), self.sid("(1*2)*(3*4)"))
         self.assertNotEqual(self.sid("(8-3)-1"), self.sid("8-(3+1)"))
         self.assertNotEqual(self.sid("8/(3/2)"), self.sid("(8/3)/2"))
+
+    def test_documented_equivalence_examples(self):
+        expected = {"8+5-3": ("different", "same"), "8*6/4": ("different", "same"),
+                    "8-(5-3)": ("different", "same"), "8/(4/2)": ("different", "same"),
+                    "8-4": ("different", "different"), "(8-4)*2": ("different", "different"),
+                    "(1+2)*3*4": ("same", "same")}
+        rows = {r["expression_1"]: r for r in equivalence_examples()}
+        for left, (ac, signed) in expected.items():
+            self.assertEqual((rows[left][RULE_VERSION], rows[left][SIGNED_RULE_VERSION]), (ac, signed), left)
+
+    def test_signed_rule_only_merges_within_each_operator_family(self):
+        signed = lambda e: signed_structure_id(self.sid(e))
+        self.assertEqual(signed("8-(3+1)"), signed("(8-3)-1"))
+        self.assertEqual(signed("8/(3/2)"), signed("8*2/3"))
+        self.assertNotEqual(signed("8/(3/2)"), signed("(8/3)/2"))
+        self.assertNotEqual(signed("(1+3)*(2+4)"), signed("(1*2)*(3*4)"))
 
     def test_exact_fraction_and_repeated_numbers(self):
         value, leaves, _ = parse_expression("8/(3-8/3)")

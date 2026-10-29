@@ -4,6 +4,7 @@
 
 项目保留原有有限合成实验，并提供真实 Countdown 数据准备、精确判题、解空间枚举、checkpoint 采样、配对 bootstrap 分析和图表输出。
 
+- **实验记录与结果汇总（2026-10-29）**：[RESULTS_REPORT.md](docs/RESULTS_REPORT.md)
 - **完整中文项目文档**：[PROJECT_GUIDE.md](docs/PROJECT_GUIDE.md)
 - **本地验证记录**：[VALIDATION.md](docs/VALIDATION.md)
 - **Colab notebook**：[02_colab_real_audit.ipynb](notebooks/02_colab_real_audit.ipynb)

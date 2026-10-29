@@ -2,7 +2,7 @@ from copy import deepcopy
 from pathlib import Path
 import unittest
 import numpy as np
-from src.analysis import analyze_records, bank_metrics, bootstrap_means
+from src.analysis import analyze_records, bank_metrics, bootstrap_means, select_checkpoints
 from src.dataset import select_problems
 from src.io_utils import read_jsonl
 from src.protocol import load_config
@@ -21,6 +21,16 @@ class MetricTests(unittest.TestCase):
         self.assertAlmostEqual(metrics["normalized_coverage@2"], 2/3)
         self.assertAlmostEqual(metrics["conditional@2"], 5/3)
         self.assertIsNone(metrics["conditional@4"])
+
+    def test_checkpoint_subset_keeps_order_and_drops_other_records(self):
+        config = {"checkpoints": [{"name": n} for n in ("s25", "s150", "s200", "s400")]}
+        records = [{"checkpoint": n} for n in ("s25", "s150", "s200", "s400")]
+        subset, kept = select_checkpoints(config, records, ["s150", "s400"])
+        self.assertEqual([c["name"] for c in subset["checkpoints"]], ["s150", "s400"])
+        self.assertEqual([r["checkpoint"] for r in kept], ["s150", "s400"])
+        for names in (["s400", "s150"], ["s150"], ["s150", "missing"], ["s150", "s150"]):
+            with self.assertRaises(ValueError):
+                select_checkpoints(config, records, names)
 
     def test_all_failures_remain_in_denominator(self):
         metrics = bank_metrics([{"correct": False, "structure": None}] * 4, 2, [2], [2])

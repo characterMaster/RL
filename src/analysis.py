@@ -9,6 +9,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 import numpy as np
 from .coverage import coverage, hit_probability
+from .expressions import RULE_VERSION, SIGNED_RULE_VERSION, equivalence_examples, signed_structure_id
 from .io_utils import environment, write_csv, write_json
 from .scoring import load_scored
 
@@ -253,17 +254,90 @@ def save_plots(output, config, result, origin):
     ax.legend(); fig.tight_layout(); fig.savefig(out / "success_vs_coverage.png", dpi=160); plt.close(fig)
 
 
-def analyze(scored_directory, output, plots=True):
+def select_checkpoints(config, records, names):
+    """Restrict a run to a sampled subset of checkpoints, keeping early-to-late order."""
+    known = [c["name"] for c in config["checkpoints"]]
+    if len(names) < 2 or len(set(names)) != len(names) or not set(names) <= set(known):
+        raise ValueError(f"Choose at least two distinct sampled checkpoints from {known}.")
+    chosen = [c for c in config["checkpoints"] if c["name"] in names]
+    if [c["name"] for c in chosen] != list(names):
+        raise ValueError(f"List checkpoints early to late, as sampled: {known}.")
+    return dict(config, checkpoints=chosen), [r for r in records if r["checkpoint"] in names]
+
+
+def apply_signed_rule(problems, records):
+    """Relabel solutions and responses with the coarser signed rule (sensitivity analysis)."""
+    relabeled = []
+    for problem in problems:
+        solutions = {}
+        for solution in problem["solutions"]:
+            solutions.setdefault(signed_structure_id(solution["structure"]), solution["expression"])
+        relabeled.append(dict(problem, solutions=[{"structure": s, "expression": e}
+                                                  for s, e in sorted(solutions.items())]))
+    return relabeled, [dict(r, structure=signed_structure_id(r["structure"])) if r["correct"] else r
+                       for r in records]
+
+
+def threshold_table(result, names, k, total):
+    """Per-rule retained count with success and diversity for full vs retained problems."""
+    means = {(r["selection_n"], r["minimum_correct"], r["group"], r["checkpoint"], r["metric"]): r["mean"]
+             for r in result["group_metrics"]}
+    def fmt(value):
+        return "NA" if value is None else f"{value:.3f}"
+    lines = [f"| n | m | 保留题数 | pass@1 全体 | pass@1 保留 | Û{k} 全体 | Û{k} 保留 | Γ [95% CI] |",
+             "|---:|---:|---:|---|---|---|---|---|"]
+    for row in result["thresholds"]:
+        n, m = row["selection_n"], row["minimum_correct"]
+        def trend(group, metric):
+            return f"{fmt(means[n, m, group, names[0], metric])} → {fmt(means[n, m, group, names[-1], metric])}"
+        star = " ★" if row["primary"] else ""
+        lines.append(f"| {n} | {m}{star} | {row['retained_count']}/{total} | {trend('full', 'pass@1')} | "
+                     f"{trend('retained', 'pass@1')} | {trend('full', f'coverage@{k}')} | "
+                     f"{trend('retained', f'coverage@{k}')} | {fmt(row['gamma'])} "
+                     f"[{fmt(row['gamma_ci_low'])}, {fmt(row['gamma_ci_high'])}] |")
+    return lines
+
+
+def primary_group_table(result, primary, names, k, correct_ks):
+    """Success next to diversity, per checkpoint and group, under the primary rule."""
+    rows = {(r["group"], r["checkpoint"], r["metric"]): r for r in result["group_metrics"]
+            if [r["selection_n"], r["minimum_correct"]] == primary}
+    def cell(group, name, metric, eligible=False):
+        row = rows[group, name, metric]
+        value = "NA" if row["mean"] is None else f"{row['mean']:.3f}"
+        return f"{value} ({row['n_eligible']}/{row['n_problems']})" if eligible else value
+    j = max(correct_ks)
+    lines = [f"| 组 | checkpoint | pass@1 | pass@{k} | Û{k} | Û{k}/\\|S\\| | 固定 {j} 个正确回答时的结构数（可估计题数） |",
+             "|---|---|---:|---:|---:|---:|---:|"]
+    for group, label in (("full", "全体"), ("retained", "保留"), ("excluded", "排除")):
+        for name in names:
+            lines.append(f"| {label} | {name} | {cell(group, name, 'pass@1')} | {cell(group, name, f'pass@{k}')} | "
+                         f"{cell(group, name, f'coverage@{k}')} | {cell(group, name, f'normalized_coverage@{k}')} | "
+                         f"{cell(group, name, f'conditional@{j}', True)} |")
+    return lines
+
+
+def analyze(scored_directory, output, plots=True, checkpoints=None, equivalence="ac"):
     out = Path(output)
     if out.exists():
         raise FileExistsError(f"Use a new analysis directory: {out}")
     manifest, records = load_scored(scored_directory)
+    manifest = dict(manifest)
+    if checkpoints:
+        manifest["config"], records = select_checkpoints(manifest["config"], records, checkpoints)
+    if equivalence == "signed":
+        manifest["problems"], records = apply_signed_rule(manifest["problems"], records)
+    elif equivalence != "ac":
+        raise ValueError("equivalence must be 'ac' or 'signed'.")
+    rule = SIGNED_RULE_VERSION if equivalence == "signed" else RULE_VERSION
     result = analyze_records(manifest["config"], manifest["problems"], records)
     out.mkdir(parents=True)
     for name in ("thresholds", "group_metrics", "reuse", "conditional_changes", "strata", "membership", "per_problem_metrics"):
         write_csv(out / f"{name}.csv", result[name])
+    examples = equivalence_examples()
+    write_csv(out / "equivalence_examples.csv", examples)
     write_json(out / "analysis_manifest.json", {"run_id": manifest["run_id"], "data_origin": manifest["data_origin"],
-        "config": manifest["config"], "environment": environment(),
+        "config": manifest["config"], "equivalence_rule": rule, "environment": environment(),
         "uncertainty": "Paired problem bootstrap, conditional on observed A/B banks; percentile 95% intervals.",
         "random_subsets": "Same-size reference distribution on this fixed dataset; not a confidence interval.",
         "empty_sets": "Missing estimates, never zero. Bootstrap nonempty counts are reported."})
@@ -272,6 +346,7 @@ def analyze(scored_directory, output, plots=True):
         return "NA" if value is None else f"{value:.4f}"
     banner = "**模拟演示数据：不能作为真实模型的实验结论。**" if manifest["data_origin"] == "synthetic_mock" else "真实模型采样结果；结论限于本次题集、checkpoint 和采样协议。"
     lines = ["# 自动生成的实验摘要", "", banner, "",
+             "Checkpoint（早到晚）：" + " → ".join(c["name"] for c in manifest["config"]["checkpoints"]), "",
              f"主规则：n={primary['selection_n']}，m={primary['minimum_correct']}；保留 {primary['retained_count']}/{len(manifest['problems'])} 道题。", "",
              "| 指标 | 数值 |", "|---|---:|",
              f"| 全体题集覆盖度早晚变化 | {fmt(primary['delta_full'])} |",
@@ -283,6 +358,29 @@ def analyze(scored_directory, output, plots=True):
              "请同时阅读 group_metrics.csv 中的 pass@1 和 coverage 指标；conditional_changes.csv 只在早晚都可估计的同一批题上比较。", "",
              "Bootstrap 以题目为单位，保留跨 checkpoint 和 A/B 的配对；区间不包含重新生成回答池的额外随机性。", "",
              "同规模随机子集区间是描述性参考分布。次要阈值扫描为探索性分析，未做多重比较校正。", ""]
+    names = [c["name"] for c in manifest["config"]["checkpoints"]]
+    k = manifest["config"]["primary_k"]
+    lines += ["## 适用范围", "",
+              "“全体”指固定的评估题集 Ω；“保留”只描述通过该筛选规则的题，“排除”是其余的题。"
+              "保留集上的数字和趋势只适用于保留下来的题，不能推广为全部评估题的结论；"
+              "两者之差 Γ 才是筛选对趋势的影响。", "",
+              f"## 每个筛选规则：保留题数、正确率与结构覆盖度（{names[0]} → {names[-1]}，B 池）", "",
+              *threshold_table(result, names, k, len(manifest["problems"])), "",
+              "★ 为主规则。pass@1 是正确率；Û 是固定 K 次抽样中预期得到的不同正确结构数，答错的回答也留在分母里，"
+              "所以 Û 同时反映正确率和多样性。", "",
+              "## 主规则下：正确率与多样性并列", "",
+              *primary_group_table(result, manifest["config"]["primary_rule"], names, k,
+                                   manifest["config"]["conditional_correct_ks"]), "",
+              "最后一列只在正确回答足够多的题上可估计，括号内为可估计题数/该组题数。它固定了正确回答的数量，"
+              "因此能把“更多结构”和“答对次数更多”分开；Û 和 pass@k 的增长则可能部分来自正确率提高。", "",
+              f"## “同一解法”的判定规则：{rule}", "",
+              ("只合并加法、乘法的交换律和结合律；减法、除法保持顺序和分组；不把表达式化简为数值。"
+               if rule == RULE_VERSION else
+               "敏感性规则：在 AC 规则基础上，把相邻的加减合并为带正负号的和、相邻的乘除合并为分子/分母；"
+               "不同运算族之间的分组（例如分配律）仍视为不同结构。"), "",
+              f"| 表达式 1 | 表达式 2 | 变化 | {RULE_VERSION} | {SIGNED_RULE_VERSION} |", "|---|---|---|---|---|",
+              *[f"| `{e['expression_1']}` | `{e['expression_2']}` | {e['what_changes']} | "
+                f"{e[RULE_VERSION]} | {e[SIGNED_RULE_VERSION]} |" for e in examples], ""]
     (out / "summary.md").write_text("\n".join(lines), encoding="utf-8")
     if plots:
         save_plots(out, manifest["config"], result, manifest["data_origin"])

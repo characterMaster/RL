@@ -140,7 +140,7 @@ python run_finite.py --config configs/finite.json --out results/finite-001
 
 复用实验的题集仍由 A 决定，比较 A64 与预先固定的 B64。筛选 n=16 时也可以计算 K=32，因为实际用于复用评估的两个 bank 各有 64 条；这与原合成程序的 K<=n 限制不同。
 
-模型 prompt 由 `prompt_messages()` 固定，并保存内容哈希。它保留 think/answer 标签和 assistant prefill，措辞为本项目固定版本，不声称与原作者训练 prompt 逐字一致。仅在开发集上检查或调整 prompt；调整后重新开始一个 run，不混合旧回答。
+模型 prompt 由 `prompt_messages()` 固定，并保存内容哈希。它与 checkpoint 的 GRPO 训练 prompt 逐字一致（来源：philschmid/deep-learning-pytorch-huggingface 的 `training/scripts/run_r1_grpo.py` 中 `generate_r1_prompt()`，model card 中也有同样内容），包括 assistant prefill。仅在开发集上检查或调整 prompt；调整后重新开始一个 run，不混合旧回答。
 
 ## 6. 判题和“同一解法”的精确定义
 
@@ -166,6 +166,8 @@ python run_finite.py --config configs/finite.json --out results/finite-001
 | `8/(3-8/3)` | 输入 `[3,3,8,8]`，目标 24 | 合法，依赖精确分数运算 |
 
 求解器与模型判题共用规范化规则。求解器的状态同时保留“数值”和“结构”，不会因数值相同而丢掉其他解法。若模型产生一个合法但不在枚举集合中的结构，评分立即报错，要求检查求解器。
+
+敏感性规则 `countdown-signed-v1`（`analyze --equivalence signed`）：在上述 AC 结构之上，把相邻的加减合并为一个带正负号的和，把相邻的乘除合并为一个分子/分母积；不同运算族之间的分组（如分配律）仍算不同结构。它把 `8+5-3` 与 `8-3+5`、`8*6/4` 与 `8/4*6`、`8-(5-3)` 与 `8-5+3` 视为同一解法。判题结果不变，只改变结构标签与解空间大小 |S|；主分析仍使用 `countdown-ac-v1`。每次分析都会输出 `equivalence_examples.csv`，并在 `summary.md` 中列出两种规则对固定示例的判定。
 
 结构只是推理策略的代理指标；报告不能把这些 ID 直接等同于认知意义上的推理策略。
 

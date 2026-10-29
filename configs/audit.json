@@ -12,6 +12,7 @@
   },
   "checkpoints": [
     {"name": "step25", "repo_id": "philschmid/qwen-2.5-3b-r1-countdown", "subfolder": "checkpoint-25", "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"},
+    {"name": "step150", "repo_id": "philschmid/qwen-2.5-3b-r1-countdown", "subfolder": "checkpoint-150", "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"},
     {"name": "step200", "repo_id": "philschmid/qwen-2.5-3b-r1-countdown", "subfolder": "checkpoint-200", "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"},
     {"name": "step400", "repo_id": "philschmid/qwen-2.5-3b-r1-countdown", "subfolder": "checkpoint-400", "revision": "8da99c421d1fc90f2d6d28dce8ac55cd59b05982"}
   ],
@@ -24,8 +25,8 @@
   "primary_k": 32,
   "coverage_ks": [8, 16, 32, 64],
   "conditional_correct_ks": [8, 16],
-  "batch_size": 4,
+  "batch_size": 64,
   "bootstrap_repetitions": 2000,
   "random_subset_repetitions": 1000,
-  "decoding": {"temperature": 0.7, "top_p": 0.9, "max_new_tokens": 1024, "dtype": "float16"}
+  "decoding": {"temperature": 0.7, "top_p": 0.9, "max_new_tokens": 1024, "dtype": "bfloat16"}
 }

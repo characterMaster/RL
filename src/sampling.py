@@ -12,7 +12,7 @@ from .expressions import RULE_VERSION
 from .io_utils import digest, environment, read_json, validate_problems, write_json
 from .protocol import validate_config
 
-PROMPT_VERSION = "countdown-tags-v1"
+PROMPT_VERSION = "philschmid-r1-countdown-v1"
 SAMPLER_VERSION = "atomic-banks-v1"
 
 
@@ -21,15 +21,18 @@ def batch_seed(base_seed, checkpoint, problem_id, pool, start):
 
 
 def prompt_messages(problem):
-    """Keep the prompt identical across checkpoints, including the think prefill."""
+    """The checkpoints' GRPO training prompt, verbatim, including the think prefill.
+
+    Source: generate_r1_prompt() in philschmid/deep-learning-pytorch-huggingface
+    training/scripts/run_r1_grpo.py, also shown in the model card.
+    """
     return [
-        {"role": "system", "content": "Solve arithmetic puzzles accurately. Explain your calculation and provide one final expression."},
+        {"role": "system", "content": "You are a helpful assistant. You first thinks about the reasoning process in the mind and then provides the user with the answer."},
         {"role": "user", "content": (
-            f"Numbers: {problem['nums']}. Target: {problem['target']}. "
-            "Use every supplied number exactly once, including repeated numbers. "
-            "Only +, -, *, / and parentheses are permitted. Fractions and negative intermediate values are allowed. "
-            "Put reasoning inside <think>...</think> and one final expression inside <answer>...</answer>. "
-            "Do not include an equals sign inside the answer tags.")},
+            f"Using the numbers {problem['nums']}, create an equation that equals {problem['target']}. "
+            "You can use basic arithmetic operations (+, -, *, /) one or multiple times but each number can only be used once. "
+            "Show your work in <think> </think> tags. And return the final equation in <answer> </answer> tags, "
+            "for example <answer> (1 + 2) / 3 </answer>. Think step by step inside <think> tags.")},
         {"role": "assistant", "content": "Let me solve this step by step.\n<think>"},
     ]
 
