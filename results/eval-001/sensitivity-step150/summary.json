@@ -1,0 +1,115 @@
+{
+  "seed": 20261212,
+  "repetitions": 2000,
+  "scored": false,
+  "analyses": {
+    "ac": {
+      "source": "analysis-step150-ac",
+      "run_id": "4216907d84aec3d049d0709da2d2b3e7c169fe8b9d8651bdb1210c08fd8f1ad2",
+      "checkpoints": [
+        "step150",
+        "step200",
+        "step400"
+      ],
+      "pooled": {
+        "retained": {
+          "valid": 2000,
+          "p025": 30.0,
+          "median": 32.0,
+          "p975": 34.0
+        },
+        "jaccard": {
+          "valid": 2000,
+          "p025": 0.8571428571428571,
+          "median": 0.9142857142857143,
+          "p975": 0.9696969696969697
+        },
+        "gamma": {
+          "valid": 0
+        }
+      },
+      "fixed_eval": {
+        "retained": {
+          "valid": 2000,
+          "p025": 30.975,
+          "median": 33.0,
+          "p975": 34.0
+        },
+        "jaccard": {
+          "valid": 2000,
+          "p025": 0.8571428571428571,
+          "median": 0.9142857142857143,
+          "p975": 0.9696969696969697
+        },
+        "gamma": {
+          "valid": 2000,
+          "p025": -0.34602277687785904,
+          "median": -0.26993666449513504,
+          "p975": -0.17545716226388847
+        }
+      },
+      "primary_rule": [
+        64,
+        16
+      ],
+      "evaluation_size": 128,
+      "fixed_evaluation_size": 64,
+      "bootstrap_seed": 20261020,
+      "bootstrap_reps": 2000
+    },
+    "signed": {
+      "source": "analysis-step150-signed",
+      "run_id": "4216907d84aec3d049d0709da2d2b3e7c169fe8b9d8651bdb1210c08fd8f1ad2",
+      "checkpoints": [
+        "step150",
+        "step200",
+        "step400"
+      ],
+      "pooled": {
+        "retained": {
+          "valid": 2000,
+          "p025": 30.0,
+          "median": 32.0,
+          "p975": 34.0
+        },
+        "jaccard": {
+          "valid": 2000,
+          "p025": 0.8571428571428571,
+          "median": 0.9142857142857143,
+          "p975": 0.9696969696969697
+        },
+        "gamma": {
+          "valid": 0
+        }
+      },
+      "fixed_eval": {
+        "retained": {
+          "valid": 2000,
+          "p025": 30.975,
+          "median": 33.0,
+          "p975": 34.0
+        },
+        "jaccard": {
+          "valid": 2000,
+          "p025": 0.8571428571428571,
+          "median": 0.9142857142857143,
+          "p975": 0.9696969696969697
+        },
+        "gamma": {
+          "valid": 2000,
+          "p025": -0.06773096381727618,
+          "median": -0.06673980725268104,
+          "p975": -0.06629314324302515
+        }
+      },
+      "primary_rule": [
+        64,
+        16
+      ],
+      "evaluation_size": 128,
+      "fixed_evaluation_size": 64,
+      "bootstrap_seed": 20261020,
+      "bootstrap_reps": 2000
+    }
+  }
+}

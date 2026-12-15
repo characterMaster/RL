@@ -1,0 +1,115 @@
+{
+  "seed": 20261212,
+  "repetitions": 2000,
+  "scored": false,
+  "analyses": {
+    "ac": {
+      "source": "analysis-step25-ac",
+      "run_id": "4216907d84aec3d049d0709da2d2b3e7c169fe8b9d8651bdb1210c08fd8f1ad2",
+      "checkpoints": [
+        "step25",
+        "step200",
+        "step400"
+      ],
+      "pooled": {
+        "retained": {
+          "valid": 2000,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "jaccard": {
+          "valid": 43,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "gamma": {
+          "valid": 0
+        }
+      },
+      "fixed_eval": {
+        "retained": {
+          "valid": 2000,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "jaccard": {
+          "valid": 47,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "gamma": {
+          "valid": 47,
+          "p025": -1.8071724982542348,
+          "median": -0.6802571222076729,
+          "p975": 2.593798264723106
+        }
+      },
+      "primary_rule": [
+        64,
+        16
+      ],
+      "evaluation_size": 128,
+      "fixed_evaluation_size": 64,
+      "bootstrap_seed": 20261020,
+      "bootstrap_reps": 2000
+    },
+    "signed": {
+      "source": "analysis-step25-signed",
+      "run_id": "4216907d84aec3d049d0709da2d2b3e7c169fe8b9d8651bdb1210c08fd8f1ad2",
+      "checkpoints": [
+        "step25",
+        "step200",
+        "step400"
+      ],
+      "pooled": {
+        "retained": {
+          "valid": 2000,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "jaccard": {
+          "valid": 43,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "gamma": {
+          "valid": 0
+        }
+      },
+      "fixed_eval": {
+        "retained": {
+          "valid": 2000,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "jaccard": {
+          "valid": 47,
+          "p025": 0.0,
+          "median": 0.0,
+          "p975": 0.0
+        },
+        "gamma": {
+          "valid": 47,
+          "p025": -0.04179147577685306,
+          "median": -0.030130683694598828,
+          "p975": -0.030130683694598828
+        }
+      },
+      "primary_rule": [
+        64,
+        16
+      ],
+      "evaluation_size": 128,
+      "fixed_evaluation_size": 64,
+      "bootstrap_seed": 20261020,
+      "bootstrap_reps": 2000
+    }
+  }
+}
